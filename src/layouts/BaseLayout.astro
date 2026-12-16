@@ -17,6 +17,8 @@ const personSchema = {
   name: site.name,
   url: site.url,
   jobTitle: site.employmentTitle,
+  worksFor: { '@type': 'Organization', name: 'Columbus McKinnon' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Temple University' },
   description,
   knowsAbout: skillGroups.flatMap((group) => [...group.items]),
   sameAs: [site.links.github, site.links.linkedin],
@@ -27,7 +29,7 @@ const personSchema = {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -43,7 +45,7 @@ const personSchema = {
     <meta property="og:image" content={`${site.url}/social-card.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Rawnaz Anam, Senior Software Engineer" />
+    <meta property="og:image:alt" content="Rawnaz Anam, Senior Full Stack Software Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

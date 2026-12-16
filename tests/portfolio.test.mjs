@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
-const headline = 'Senior Software Engineer | .NET · Angular · Enterprise Integrations';
+const headline = 'Senior Full Stack Software Engineer | .NET · Angular · Azure';
 
 test('headline and employment title stay distinct across page and metadata', () => {
   assert.ok(html.includes(headline));
@@ -14,7 +14,7 @@ test('headline and employment title stay distinct across page and metadata', () 
   assert.equal(Object.hasOwn(schema, 'homeLocation'), false);
   assert.deepEqual(schema.sameAs, ['https://github.com/AnamRaz', 'https://www.linkedin.com/in/rawnazanam/']);
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  assert.match(html, /<title>Rawnaz Anam \| Senior Software Engineer<\/title>/);
+  assert.match(html, /<title>Rawnaz Anam \| Senior Full Stack Software Engineer<\/title>/);
 });
 
 test('section order and every internal navigation target are valid', () => {
@@ -27,7 +27,7 @@ test('section order and every internal navigation target are valid', () => {
 });
 
 test('only supplied contact and profile destinations are linked', () => {
-  const allowed = new Set(['https://github.com/AnamRaz', 'https://www.linkedin.com/in/rawnazanam/']);
+  const allowed = new Set(['https://github.com/AnamRaz', 'https://www.linkedin.com/in/rawnazanam/', 'https://atarvi.com']);
   // Inspect rendered anchors, excluding canonical and other document metadata links.
   for (const [, destination] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
     assert.ok(destination.startsWith('#') || destination === '/resume.pdf' || allowed.has(destination), destination);
@@ -35,36 +35,31 @@ test('only supplied contact and profile destinations are linked', () => {
   assert.doesNotMatch(html, /mailto:|tel:|Based in|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
 });
 
-test('existing project cards preserve ongoing stages without obsolete claims', () => {
+test('project cards match the current résumé without internal system names', () => {
   assert.equal((html.match(/class="project-card"/g) ?? []).length, 4);
-  assert.match(html, /Ongoing modernization/);
-  assert.match(html, /active development and pilot preparation/);
-  assert.match(html, /ATARVI/);
-  assert.doesNotMatch(html, /stockward|thousands of (?:employee )?hours|tel:|salary|relocation/i);
+  assert.match(html, /Live on Azure/);
+  assert.match(html, /about 700 commits and 187 merged pull requests/);
+  assert.match(html, /About 400 people use it/);
+  assert.match(html, /about 180 users/);
+  assert.match(html, /418 claims/);
+  assert.doesNotMatch(html, /QuickNet|Nucleus|Smart Source|\bHub\b|Proficient|Joomla|pilot preparation|stockward|salary|relocation/i);
   assert.doesNotMatch(html, /\b\d{3}[- .]\d{3}[- .]\d{4}\b/);
 });
 
-test('career facts reflect project-based experience and application ownership', () => {
-  assert.match(html, /10\+ years in professional software and web development/);
-  assert.match(html, /Joomla projects in 2015/);
-  assert.match(html, /project-based work overlapped with/);
-  assert.match(html, /QuickNet&#39;s Electron-based application and frontend/);
-  assert.match(html, /Proficient TypeScript development/);
-  assert.match(html, /Create Nucleus APIs for QuickNet and REST APIs that enable Nucleus\/JDE integration/);
-  assert.match(html, /Hub and Smart Source, a customer-facing warranty claims platform/);
-  assert.match(html, /local Windows helper/);
-  assert.match(html, /production rollout is not yet complete/);
-  assert.doesNotMatch(html, /5\+ years/);
+test('career facts follow the résumé', () => {
+  assert.match(html, /enterprise \.NET applications since 2021 and building for the web since 2015/);
+  assert.match(html, /Harrington Hoists, a Columbus McKinnon company/);
+  assert.match(html, /Dutch Valley Food Inc\./);
+  assert.match(html, /Temple University/);
 });
 
 test('ATARVI is the company beneath its founder role', () => {
   const cards = [...html.matchAll(/<article class="project-card">(.*?)<\/article>/gs)];
-  const atarvi = cards.find(([, card]) => /<h3>\s*ATARVI\s*<\/h3>/.test(card))?.[1];
+  const atarvi = cards.find(([, card]) => /ATARVI\s*<\/a>\s*<\/h3>/.test(card))?.[1];
   assert.ok(atarvi);
   assert.match(atarvi, /Founder &amp; Software Engineer/);
-  assert.match(atarvi, /independent software company/i);
   assert.ok(atarvi.indexOf('Founder &amp; Software Engineer') < atarvi.indexOf('<h3>'));
-  assert.match(atarvi, /active development and pilot preparation/);
+  assert.match(atarvi, /href="https:\/\/atarvi\.com"/);
 });
 
 test('the résumé download points to the exact public PDF included in the build', async () => {
@@ -73,4 +68,12 @@ test('the résumé download points to the exact public PDF included in the build
   const built = await readFile(new URL('../dist/resume.pdf', import.meta.url));
   assert.equal(original.subarray(0, 5).toString(), '%PDF-');
   assert.deepEqual(built, original);
+});
+
+test('the public résumé carries no phone number or email address', async () => {
+  const { execFileSync } = await import('node:child_process');
+  let text;
+  try { text = execFileSync('pdftotext', ['public/resume.pdf', '-'], { encoding: 'utf8' }); } catch { return; }
+  assert.match(text, /Senior Full Stack Software Engineer/);
+  assert.doesNotMatch(text, /\b\d{3}[- .]\d{3}[- .]\d{4}\b|@/);
 });

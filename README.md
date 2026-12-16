@@ -80,8 +80,8 @@ Public profile and résumé links are centralized in
 [`src/content/site.ts`](src/content/site.ts). The public website résumé without
 personal contact details is available at `/resume.pdf`, with a download link beside
 the existing hero actions.
-Career facts follow the owner-supplied 2026 résumé. ATARVI is in active development
-and pilot preparation; its project information stays on this portfolio.
+Career facts and figures follow the owner-supplied December 2026 résumé. ATARVI is live on Azure
+and links to atarvi.com. The public PDF leaves out the phone number and email address.
 
 The existing design and page structure are retained. `npm test` checks the built
 page with Node's built-in test runner; run `npm run build` first.

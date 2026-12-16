@@ -6,17 +6,19 @@
 
 export const site = {
   name: 'Rawnaz Anam',
-  role: 'Senior Software Engineer | .NET · Angular · Enterprise Integrations',
+  role: 'Senior Full Stack Software Engineer | .NET · Angular · Azure',
   employmentTitle: 'Senior Software Developer',
+  employer: 'Columbus McKinnon (CMCO) / Harrington Hoists',
   positioning:
-    'Senior Software Engineer building enterprise applications, ERP integrations, workflow automation, and SaaS products.',
-  title: 'Rawnaz Anam | Senior Software Engineer',
+    'Senior full stack engineer building enterprise .NET applications, Oracle JD Edwards integrations, and SaaS products.',
+  title: 'Rawnaz Anam | Senior Full Stack Software Engineer',
   description:
-    'Software engineer with 10+ years in professional software and web development, beginning with Joomla projects in 2015. Strengths include C#/.NET, TypeScript/Angular, APIs, and enterprise integrations.',
+    'Senior full stack engineer building enterprise .NET applications since 2021 and building for the web since 2015. C#/.NET, Angular, Blazor, Azure, and Oracle JD Edwards integrations. Founder of ATARVI, a restaurant operations SaaS live on Azure.',
   url: 'https://anamraz.github.io',
   links: {
     github: 'https://github.com/AnamRaz',
     linkedin: 'https://www.linkedin.com/in/rawnazanam/',
+    atarvi: 'https://atarvi.com',
     resume: '/resume.pdf',
   },
 } as const;
@@ -25,25 +27,26 @@ export const navigation = [
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#work' },
   { label: 'Case study', href: '#case-study' },
-  { label: 'Expertise', href: '#expertise' },
+  { label: 'Skills', href: '#expertise' },
   { label: 'Contact', href: '#contact' },
 ] as const;
 
+/** Headline outcomes, taken from the résumé. Keep figures in step with it. */
 export const impactAreas = [
   {
-    number: '01',
-    title: 'Enterprise applications',
-    text: 'C#/.NET, TypeScript, and Angular applications designed around operational workflows, reliable APIs, and long-term maintainability.',
+    metric: '~400',
+    title: 'Daily users',
+    text: 'People in manufacturing who use the internal application I built end to end, now modernized into a progressive web app.',
   },
   {
-    number: '02',
-    title: 'ERP & workflow automation',
-    text: 'Modern applications and automations that connect JDE EnterpriseOne, JDE Orchestrator, Oracle data, and the teams who depend on them.',
+    metric: '~10 h/wk',
+    title: 'Saved per user',
+    text: 'For about 180 users, after JD Edwards APIs and automations replaced paper-based workflows.',
   },
   {
-    number: '03',
-    title: 'Architecture & product',
-    text: 'Architecture discussions, code reviews, and testing support alongside hands-on product development as the founder of ATARVI.',
+    metric: '6 months',
+    title: 'Commit to production',
+    text: 'For ATARVI, my restaurant operations SaaS: about 700 commits and 187 merged pull requests, now live on Azure.',
   },
 ] as const;
 
@@ -62,62 +65,63 @@ export type Project = {
 export const projects: readonly Project[] = [
   {
     title: 'ATARVI',
-    eyebrow: 'Founder & Software Engineer · 2025–Present',
+    eyebrow: 'Founder & Software Engineer · Jun 2026–Present',
     summary:
-      'An independent software company developing a restaurant operations product, covering inventory, recipes, OCR-assisted receipt review, scheduling, and multi-location reporting. The product is in active development and pilot preparation.',
+      'A multi-tenant restaurant operations SaaS I designed and built, covering inventory, recipes, OCR-assisted receipt review, scheduling, and multi-location reporting. Live on Azure since December 2026.',
     contributions: [
-      'Designing multi-tenant workflows with role-based access',
-      'Owning architecture, implementation, and operator feedback',
-      'Preparing Azure deployment and pilot readiness',
+      'Took it from first commit to production in six months, across about 700 commits and 187 merged pull requests',
+      'GitHub Actions builds, 30 database migrations, and staged Azure deployment slots',
+      'Own product direction, workflow design, and acceptance testing, and prepare onboarding for the first pilot customer',
     ],
-    technologies: ['.NET 10', 'Blazor', 'EF Core', 'SQL Server', 'Azure', 'OCR', 'Role-based access'],
-    status: 'Pilot preparation',
+    technologies: ['.NET 10', 'Blazor', 'EF Core', 'Azure SQL', 'Azure App Service', 'GitHub Actions', 'Multi-tenant SaaS'],
+    status: 'Live on Azure',
+    href: 'https://atarvi.com',
+    linkLabel: 'Visit atarvi.com',
   },
   {
-    title: 'Enterprise Workflow Automation',
-    eyebrow: 'ERP integration · Operational impact',
+    title: 'Manufacturing Application, Desktop to Web',
+    eyebrow: 'Columbus McKinnon · Full stack',
     summary:
-      'Replacing manual and paper-heavy operational processes with maintainable integrations and automations across modern applications and enterprise systems.',
+      'An internal manufacturing application I built end to end and later modernized into an Angular progressive web app, so it runs without a desktop install. About 400 people use it.',
     contributions: [
-      'Develop and maintain 30+ ERP and workflow automations',
-      'Connected .NET applications, JDE EnterpriseOne, JDE Orchestrator, and Oracle data',
-      'Replace manual and paper-based processes and support daily operations',
+      'Electron and TypeScript front end backed by C#/.NET APIs',
+      'Angular PWA with a small Windows utility for local printing and file workflows',
+      'Requirements gathered directly from end users, carried from use-case, UX, and data design through testing',
     ],
-    technologies: ['.NET', 'JDE EnterpriseOne', 'JDE Orchestrator', 'Oracle', 'REST APIs', 'Workflow automation'],
+    technologies: ['C#', '.NET', 'TypeScript', 'Angular', 'Electron', 'PWA', 'REST APIs'],
   },
   {
-    title: 'Enterprise Application Engineering',
-    eyebrow: 'Full-stack production systems',
+    title: 'JD Edwards Integration & Automation',
+    eyebrow: 'Columbus McKinnon · ERP integration',
     summary:
-      'Built QuickNet\'s Electron-based application and frontend, and company MVC web applications including Hub and Smart Source, a customer-facing warranty claims platform. Own ongoing application development and production support.',
+      'REST APIs and automations that connect internal applications to Oracle JD Edwards EnterpriseOne and replace paper-based workflows.',
     contributions: [
-      'Proficient TypeScript development through QuickNet application and frontend delivery',
-      'Create Nucleus APIs for QuickNet and REST APIs that enable Nucleus/JDE integration',
-      'Built an Angular web/PWA successor with .NET APIs and a local Windows helper for printing and file workflows; production rollout is not yet complete',
+      'Saves about 10 hours a week for each of about 180 users',
+      'Built on JDE Orchestrator, Oracle data, and .NET services',
+      'Owned through production support for the teams that rely on it daily',
     ],
-    technologies: ['C#', '.NET', 'TypeScript', 'Angular', 'Electron', 'MVC', 'REST APIs', 'SQL Server', 'Oracle'],
-    status: 'Ongoing modernization',
+    technologies: ['C#', '.NET', 'JDE EnterpriseOne', 'JDE Orchestrator', 'Oracle Database', 'REST APIs'],
   },
   {
-    title: 'Technical Leadership',
-    eyebrow: 'Engineering enablement',
+    title: 'Warranty Claims Platform',
+    eyebrow: 'Columbus McKinnon · Customer facing',
     summary:
-      'Guide two developers through architecture discussions, code reviews, testing support, and production troubleshooting.',
+      'A customer-facing warranty claims platform and an internal web portal, built with C#/.NET, EF Core, Oracle, and SQL Server.',
     contributions: [
-      'Architecture guidance and pragmatic design review',
-      'Code reviews, troubleshooting, and testing support',
-      'Development guidance for two developers',
+      '418 claims processed in its first 18 months',
+      'Data design and integration across Oracle and SQL Server',
+      'Delivered full stack, from requirements through release and support',
     ],
-    technologies: ['Architecture guidance', 'Code review', 'Testing support', 'Production support'],
+    technologies: ['C#', 'ASP.NET MVC', 'EF Core', 'SQL Server', 'Oracle Database'],
   },
 ];
 
 export const skillGroups = [
-  { title: 'Application development', items: ['C#', '.NET', 'TypeScript', 'Angular', 'ASP.NET Core', 'MVC', 'Electron', 'Blazor', 'JavaScript', 'EF Core'] },
-  { title: 'Enterprise systems', items: ['SQL Server', 'Oracle', 'REST APIs', 'OpenAPI/Swagger', 'JDE EnterpriseOne', 'JDE Orchestrator'] },
-  { title: 'Cloud & delivery', items: ['Azure App Service', 'Azure SQL', 'Blob Storage', 'Key Vault', 'Application Insights', 'GitHub Actions'] },
-  { title: 'Architecture & production', items: ['Authentication & authorization', 'Multi-tenant design', 'Background processing', 'Production troubleshooting'] },
-  { title: 'Leadership', items: ['Architecture guidance', 'Code reviews', 'Testing support', 'Requirements discovery', 'Development guidance'] },
+  { title: 'Languages', items: ['C#', 'TypeScript', 'JavaScript', 'SQL'] },
+  { title: 'Frameworks', items: ['.NET 10', 'ASP.NET Core', 'ASP.NET MVC', 'EF Core', 'Blazor', 'Angular', 'Electron', 'PWA'] },
+  { title: 'Databases & ERP', items: ['SQL Server', 'Oracle Database', 'JD Edwards EnterpriseOne', 'JDE Orchestrator'] },
+  { title: 'Cloud & DevOps', items: ['Azure App Service', 'Azure SQL', 'Blob Storage', 'Key Vault', 'Application Insights', 'GitHub Actions', 'CI/CD'] },
+  { title: 'Practices', items: ['REST APIs', 'OpenAPI/Swagger', 'Authentication & authorization', 'Multi-tenant SaaS', 'Background processing', 'Code review', 'Mentoring', 'Technical interviewing'] },
 ] as const;
 
 export type CaseStudy = {
@@ -127,40 +131,33 @@ export type CaseStudy = {
 };
 
 export const caseStudy: CaseStudy = {
-  title: 'Modernizing Enterprise Workflows with JDE Automation',
+  title: 'Replacing Paper Workflows with JD Edwards Automation',
   intro:
-    'A sanitized view of enterprise automation work. Employer, application, and internal architecture details are intentionally omitted.',
+    'How I approach ERP integration work. Internal system names and architecture details are left out on purpose.',
   sections: [
     {
       label: 'Problem',
       content:
-        'Operational workflows depended on manual entry, paper processes, or disconnected systems, adding avoidable effort and making consistent execution harder.',
+        'Everyday operational steps ran on paper and manual entry into Oracle JD Edwards, which cost people time and made results harder to keep consistent.',
     },
     {
       label: 'Constraints',
       content:
-        'The work spans enterprise applications, ERP integrations, and continued production support.',
+        'JD Edwards stays the system of record, and these workflows support daily manufacturing, so every change ships alongside ongoing production support.',
     },
     {
       label: 'Approach',
       content:
-        'Built and maintained integrations and automations using modern .NET applications, Oracle data, JDE EnterpriseOne, JDE Orchestrator, and supporting APIs.',
+        'Gather requirements directly from the people doing the work, then build REST APIs and JDE Orchestrator automations behind the applications they already use.',
     },
     {
-      label: 'Engineering considerations',
-      content:
-        'Application delivery is supported by architecture discussions, code reviews, testing support, and production troubleshooting.',
-      items: [
-        'Architecture guidance',
-        'Code reviews',
-        'Testing support',
-        'Production troubleshooting',
-      ],
+      label: 'Engineering practices',
+      content: 'I lead a team of two developers through this work, with every change going through review and testing.',
+      items: ['Architecture and code reviews', 'Testing', 'Production support'],
     },
     {
       label: 'Outcome',
-      content:
-        'Develop and maintain 30+ ERP and workflow automations that replace manual and paper-based processes.',
+      content: 'About 10 hours a week saved for each of about 180 users, with paper steps replaced by automated ones.',
     },
   ],
 };

@@ -8,14 +8,14 @@ import { caseStudy, impactAreas, projects, site, skillGroups } from '../content/
 <BaseLayout>
   <section class="hero shell" id="top" aria-labelledby="hero-title">
     <div class="hero__copy">
-      <p class="hero__kicker"><span></span>Enterprise engineering · ERP automation · SaaS</p>
+      <p class="hero__kicker"><span></span>Full stack · Enterprise .NET · SaaS</p>
       <h1 id="hero-title">{site.name}</h1>
       <p class="hero__role">{site.role}</p>
-      <p class="hero__statement">Building enterprise applications, ERP integrations, workflow automation, and <em>SaaS products.</em></p>
+      <p class="hero__statement">I build enterprise .NET applications, ERP integrations, and <em>SaaS products.</em></p>
       <p class="hero__intro">
-        I build applications with C#/.NET, TypeScript, and Angular, and create APIs that connect
-        enterprise systems. My work spans desktop and web applications, ERP integrations,
-        and operational workflows built for long-term maintainability.
+        I deliver C#/.NET services, Angular and Blazor front ends, and Oracle JD Edwards
+        integrations for manufacturing operations. I lead a team of two developers, and I founded
+        ATARVI, a restaurant operations SaaS now live on Azure.
       </p>
       <div class="hero__actions">
         <a class="button button--primary" href="#work">View my work <span aria-hidden="true">↘</span></a>
@@ -25,17 +25,17 @@ import { caseStudy, impactAreas, projects, site, skillGroups } from '../content/
       </div>
     </div>
     <aside class="hero__note" aria-label="Professional focus">
-      <p>Currently focused on</p>
-      <strong>Production applications, JDE automation, architecture guidance, and building ATARVI.</strong>
-      <span>10+ years in professional software and web development, beginning with Joomla projects in 2015.</span>
+      <p>Currently</p>
+      <strong>{site.employmentTitle} at Columbus McKinnon, and founder of ATARVI.</strong>
+      <span>Building enterprise .NET applications since 2021 and building for the web since 2015.</span>
     </aside>
   </section>
 
-  <section class="positioning" aria-label="Engineering focus">
+  <section class="positioning" aria-label="Results at a glance">
     <div class="shell positioning__grid">
       {impactAreas.map((area) => (
         <article>
-          <span>{area.number}</span>
+          <strong class="positioning__metric">{area.metric}</strong>
           <h2>{area.title}</h2>
           <p>{area.text}</p>
         </article>
@@ -44,24 +44,24 @@ import { caseStudy, impactAreas, projects, site, skillGroups } from '../content/
   </section>
 
   <section class="section shell about" id="about">
-    <SectionHeading eyebrow="About" title="Engineering judgment grounded in production reality." />
+    <SectionHeading eyebrow="About" title="Full stack engineering for real operations." />
     <div class="about__content">
       <p class="about__lead">
-        As a Senior Software Developer at Harrington Hoists, Inc. (May 2022–Present), I own
-        application development and production support, and guide two developers through
-        architecture discussions, code reviews, testing, and troubleshooting.
+        I’m a senior full stack engineer at Harrington Hoists, a Columbus McKinnon company, where I lead and mentor a team of two
+        developers, take part in hiring, and own delivery of the team’s applications, from
+        requirements and data design through release and production support.
       </p>
       <div class="about__details">
         <p>
-          Previously, I was an Application Developer at Dutch Valley Food Inc. (Feb 2021–May 2022).
-          My professional web development began with Joomla projects in 2015, followed by
-          freelance websites and web applications. This project-based work overlapped with
-          help desk and customer service work at Vertical Screen (May 2017–Feb 2021).
+          Before that I was an Application Developer at Dutch Valley Food Inc. (2021–2022), automating
+          more than 10 manual processes, and from 2017 to 2021 I built websites and web applications
+          for small business clients. I hold a B.S. in Information Science and Technology from
+          Temple University.
         </p>
         <p>
-          As Founder &amp; Software Engineer at ATARVI, my independent software company, I am
-          building a restaurant operations product in active development and pilot preparation. I hold a B.S. in
-          Information Science and Technology from Temple University (Dec 2020).
+          In 2026 I founded ATARVI and took it from first commit to a production SaaS on Azure in six
+          months. Owning a product end to end shapes how I build for the teams I work with: clear
+          requirements, small reviewed changes, and software that holds up in daily use.
         </p>
       </div>
     </div>
@@ -72,7 +72,7 @@ import { caseStudy, impactAreas, projects, site, skillGroups } from '../content/
       <SectionHeading
         eyebrow="Selected work"
         title="Systems, products, and engineering foundations."
-        description="A focused view of the problems I take on. Employer and customer details are intentionally sanitized."
+        description="Selected projects and what they delivered. Internal system names are left out on purpose."
       />
       <div class="project-list">
         {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
@@ -81,7 +81,7 @@ import { caseStudy, impactAreas, projects, site, skillGroups } from '../content/
   </section>
 
   <section class="section shell case-study" id="case-study">
-    <SectionHeading eyebrow="Case study · Sanitized" title={caseStudy.title} description={caseStudy.intro} />
+    <SectionHeading eyebrow="Case study" title={caseStudy.title} description={caseStudy.intro} />
     <div class="case-study__grid">
       {caseStudy.sections.map((section, index) => (
         <article>
@@ -97,9 +97,9 @@ import { caseStudy, impactAreas, projects, site, skillGroups } from '../content/
   <section class="section expertise" id="expertise">
     <div class="shell">
       <SectionHeading
-        eyebrow="Expertise"
-        title="A practical toolkit for durable software."
-        description="Technology matters most in the context of sound boundaries, safe delivery, and clear business outcomes."
+        eyebrow="Skills"
+        title="The tools I use every day."
+        description="Grouped as on my résumé."
       />
       <div class="skills-grid">
         {skillGroups.map((group, index) => (
@@ -116,9 +116,10 @@ import { caseStudy, impactAreas, projects, site, skillGroups } from '../content/
   <section class="contact shell" id="contact" aria-labelledby="contact-title">
     <p class="eyebrow">Start a conversation</p>
     <h2 id="contact-title">Building something that needs to work <em>for the long haul?</em></h2>
-    <p>I’m interested in senior engineering, technical leadership, architecture, and thoughtful consulting conversations.</p>
+    <p>I’m open to senior full stack, technical lead, and architecture roles. LinkedIn is the best way to reach me.</p>
     <div class="contact__actions">
       <a class="button button--light" href={site.links.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="text-link text-link--light" href={site.links.resume} download>Download résumé <span aria-hidden="true">↓</span></a>
       <a class="text-link text-link--light" href={site.links.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </section>
@@ -126,8 +127,8 @@ import { caseStudy, impactAreas, projects, site, skillGroups } from '../content/
   <footer class="footer">
     <div class="shell footer__inner">
       <div>
-        <a class="brand brand--footer" href="#top"><span class="brand__mark">RA</span><span class="brand__name">{site.name}</span></a>
-        <p>Senior Software Engineer · Enterprise Applications · SaaS Builder</p>
+        <a class="brand brand--footer" href="#top" aria-label={`${site.name}, back to top`}><span class="brand__mark" aria-hidden="true">RA</span><span class="brand__name">{site.name}</span></a>
+        <p>Senior Full Stack Software Engineer · .NET · Azure · SaaS</p>
       </div>
       <div class="footer__meta">
         <p>© {new Date().getFullYear()} {site.name}</p>
